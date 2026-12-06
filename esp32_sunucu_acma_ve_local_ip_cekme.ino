@@ -1,7 +1,7 @@
 #include <WiFi.h>
 
-const char wifi_isim[] = "TurkTelekom_ZTP6TU";    //ag bilgilemizi tanımlarız;
-const char wifi_sifre[] = "N774hyTNuHNa";
+const char wifi_isim[] = "AG_ISIM";    //ag bilgilemizi tanımlarız;
+const char wifi_sifre[] = "AG_SIFRE";
 
 void setup(){
   Serial.begin(115200);    

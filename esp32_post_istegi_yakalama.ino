@@ -6,6 +6,18 @@ const char wifi_sifre[] = "N774hyTNuHNa";
 
 WebServer server(80);    //80 numarali portta web sunucusu tanimlariz;
 
+void handleRequestJson(){    //alt fonksiyon ile aynı görevdedir sadece response olarak text yerine json döner;
+  if (server.hasArg("plain")){
+    String body = server.arg("plain");
+    server.send(200,"application/json",R"{"durum":"basarili", "binary": "1"}");  // R ile RawText oldugunu belirtiriz ve json formatinda yazariz;
+    Serial.println(body);
+  }
+  else{
+    server.send(404,"application/json",R"{"durum":"basarisiz", "binary": "0"}");
+    Serial.println("basarisiz istek");
+  }
+}
+
 void handleRequest(){
   if (server.hasArg("plain")){    //eger servera gelen istekteki veri bir anahtar deger iliskisi iceriyor ise(plain) True döner;
     String body = server.arg("plain");  //gelen anahtar deger verisi ham olarak cekilir bir json verisi geldiyse aynen ham hali ile body stringine atanir plain ise icerdigi veri tipini belirtir;
@@ -36,7 +48,6 @@ void setup(){
 void loop(){
   server.handleClient();    //sunucuya gelen istekler sürekli olarak dinlenir;
 }
-
 
 
 //örnek olarak post istegi nasıl atılabilir - python requests örneği;

@@ -1,19 +1,19 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-const char wifi_ismi[] = "TurkTelekom_ZTP6TU";
+const char wifi_ismi[] = "TurkTelekom_ZTP6TU";    //ag bilgilerimizi tanimlariz;
 const char wifi_sifre[] = "N774hyTNuHNa"; 
 
-WebServer server(80);
+WebServer server(80);    //80 numarali portta web sunucusu tanimlariz;
 
 void handleRequest(){
-  if (server.hasArg("plain")){
-    String body = server.arg("plain");
-    server.send(200,"text/plain","post isteginiz alindi");
-    Serial.println(body);
+  if (server.hasArg("plain")){    //eger servera gelen istekteki veri bir anahtar deger iliskisi iceriyor ise(plain) True döner;
+    String body = server.arg("plain");  //gelen anahtar deger verisi ham olarak cekilir bir json verisi geldiyse aynen ham hali ile body stringine atanir plain ise icerdigi veri tipini belirtir;
+    server.send(200,"text/plain","post isteginiz alindi");  //istek alindigina dair 200 kodlu text-plain formatında response dönülür;
+    Serial.println(body);  //body terminale yazdirilir;
   }
   else{
-    server.send(404,"text/plain","post isteginiz alinirken bir hata olustu");
+    server.send(404,"text/plain","post isteginiz alinirken bir hata olustu");    //herhangi bir hata durumunda 404 kodlu bir mesaj reponse olarak donulur;
     Serial.println("basarisiz istek");
   }
 }
@@ -21,20 +21,20 @@ void handleRequest(){
 void setup(){
   Serial.begin(115200);
 
-  WiFi.begin(wifi_ismi,wifi_sifre);
+  WiFi.begin(wifi_ismi,wifi_sifre);    // Wifi tanimlanir;
 
-  while (WiFi.status() != WL_CONNECTED){
+  while (WiFi.status() != WL_CONNECTED){  //flag connected olana kadar dongu devam eder;
     Serial.print(".");
     delay(500);
   }
 
-  server.on("/json",HTTP_POST,handleRequest);
+  server.on("/json",HTTP_POST,handleRequest);    //routing islemi urlnin /json yolunu dinler dinledigi adrese bir HTTP formatlı post istegi gelirse handleRequest fonksiyonun tetikler;
 
-  server.begin();
+  server.begin();    //80 numarali porta tanimladigimiz web sunucusunu baslatiriz; 
 }
 
 void loop(){
-  server.handleClient();
+  server.handleClient();    //sunucuya gelen istekler sürekli olarak dinlenir;
 }
 
 

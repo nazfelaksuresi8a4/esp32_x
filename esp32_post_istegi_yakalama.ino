@@ -1,8 +1,8 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-const char wifi_ismi[] = "TurkTelekom_ZTP6TU";    //ag bilgilerimizi tanimlariz;
-const char wifi_sifre[] = "N774hyTNuHNa"; 
+const char wifi_ismi[] = "AG_ISIM";    //ag bilgilerimizi tanimlariz;
+const char wifi_sifre[] = "AG_SIFRE"; 
 
 WebServer server(80);    //80 numarali portta web sunucusu tanimlariz;
 

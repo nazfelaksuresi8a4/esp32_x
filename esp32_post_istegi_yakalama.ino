@@ -36,3 +36,17 @@ void setup(){
 void loop(){
   server.handleClient();
 }
+
+
+
+//örnek olarak post istegi nasıl atılabilir - python requests örneği;
+//import requests
+
+//url = 'http://192.168.1.106/json'
+
+//json_data = {'isim' : 'ahmet',
+//             'yas' : 16}
+
+//while True:
+//    response = requests.post(url,
+//                         json=json_data)
